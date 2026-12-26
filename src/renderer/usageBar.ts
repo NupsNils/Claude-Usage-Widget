@@ -16,7 +16,11 @@ export class UsageBar {
   private readonly remainingText: HTMLElement;
   private readonly resetText: HTMLElement;
 
-  constructor(title: string) {
+  /** With `hideWhenMissing` the whole bar is hidden while there is no limit (e.g. Fable on non-Max plans). */
+  constructor(
+    title: string,
+    private readonly hideWhenMissing = false,
+  ) {
     this.element = el('div', 'limit');
     const top = el('div', 'limit-top');
     top.append(el('span', 'limit-name', title), (this.percentText = el('span', 'limit-percent gradient-text')));
@@ -34,6 +38,7 @@ export class UsageBar {
 
   /** `placeholder` replaces the reset text when there is no data yet (e.g. "Loading..."). */
   update(limit: UsageLimit | null, colors: GradientColors, now: number, placeholder?: string): void {
+    this.element.hidden = this.hideWhenMissing && limit === null;
     const display = describeLimit(limit, now);
     this.fill.style.setProperty('--pct', `${display.percent}%`);
     this.track.setAttribute('aria-valuenow', String(Math.round(display.percent)));

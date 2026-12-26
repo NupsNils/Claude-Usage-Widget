@@ -133,6 +133,7 @@ describe('UsageService.addWithSessionKey', () => {
     expect(account?.usage).toEqual({
       session: { utilization: 34, resetsAt: Date.parse(RESET_AT) },
       weekly: { utilization: 5, resetsAt: null },
+      fable: null,
       fetchedAt: 1_000,
     });
     expect(states.at(-1)).toEqual(service.getState());
@@ -274,7 +275,7 @@ describe('UsageService refresh', () => {
 
   it('lists the known reset times', async () => {
     const service = await serviceWithAccount();
-    expect(service.resetTimes()).toEqual([Date.parse(RESET_AT), null]);
+    expect(service.resetTimes()).toEqual([Date.parse(RESET_AT), null, null]);
   });
 });
 

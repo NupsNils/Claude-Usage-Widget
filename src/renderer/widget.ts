@@ -43,6 +43,7 @@ class AccountCard {
   private readonly limits: HTMLElement;
   private readonly session = new UsageBar('Current session');
   private readonly weekly = new UsageBar('Weekly limit');
+  private readonly fable = new UsageBar('Fable limit', true);
   private accountId: string;
   private collapsed = false;
   /** The state the user just chose; it wins over the state from the main process until saving has finished. */
@@ -88,7 +89,7 @@ class AccountCard {
     this.message.append(this.messageText, this.loginButton);
     this.limits = el('div', 'account-limits');
     this.limits.id = `limits-${view.id}`;
-    this.limits.append(this.session.element, this.weekly.element);
+    this.limits.append(this.session.element, this.weekly.element, this.fable.element);
     this.toggle.setAttribute('aria-controls', this.limits.id);
     // Errors stay visible when the account is collapsed.
     this.element.append(this.toggle, this.message, this.limits);
@@ -121,6 +122,7 @@ class AccountCard {
     const placeholder = view.status === 'loading' ? 'Loading...' : undefined;
     this.session.update(view.usage?.session ?? null, colors, now, placeholder);
     this.weekly.update(view.usage?.weekly ?? null, colors, now, placeholder);
+    this.fable.update(view.usage?.fable ?? null, colors, now, placeholder);
     this.sessionSummary.update(view.usage?.session ?? null, colors, now);
     this.weeklySummary.update(view.usage?.weekly ?? null, colors, now);
   }

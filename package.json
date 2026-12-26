@@ -1,7 +1,7 @@
 {
   "name": "claude-usage-widget",
   "productName": "Claude Usage Widget",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Small desktop widget that shows the Claude.ai session and weekly usage limits for one or more accounts.",
   "author": "NupsNils",
   "license": "MIT",
@@ -54,6 +54,7 @@
     "electron": "44.4.5",
     "electron-builder": "26.15.3",
     "esbuild": "0.28.2",
+    "happy-dom": "21.0.4",
     "typescript": "7.0.2",
     "vitest": "5.0.2"
   }

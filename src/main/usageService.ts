@@ -114,7 +114,9 @@ export class UsageService {
   /** All known reset times, used to refresh right after a limit resets. */
   resetTimes(): Array<number | null> {
     return [...this.runtime.values()].flatMap((runtime) =>
-      runtime.usage ? [runtime.usage.session?.resetsAt ?? null, runtime.usage.weekly?.resetsAt ?? null] : [],
+      runtime.usage
+        ? [runtime.usage.session?.resetsAt ?? null, runtime.usage.weekly?.resetsAt ?? null, runtime.usage.fable?.resetsAt ?? null]
+        : [],
     );
   }
 

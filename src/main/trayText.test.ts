@@ -17,6 +17,7 @@ function account(overrides: Partial<AccountView>): AccountView {
     usage: {
       session: { utilization: 34.4, resetsAt: NOW + 1_000 },
       weekly: { utilization: 12, resetsAt: null },
+      fable: null,
       fetchedAt: NOW,
     },
     ...overrides,
@@ -45,7 +46,7 @@ describe('trayTooltip', () => {
       state([
         account({ id: 'b', label: 'Work', status: 'auth_error' }),
         account({ id: 'c', label: 'New', status: 'loading', usage: null }),
-        account({ id: 'd', label: 'Team', usage: { session: null, weekly: { utilization: 3, resetsAt: null }, fetchedAt: NOW } }),
+        account({ id: 'd', label: 'Team', usage: { session: null, weekly: { utilization: 3, resetsAt: null }, fable: null, fetchedAt: NOW } }),
       ]),
       NOW,
     );

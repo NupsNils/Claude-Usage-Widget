@@ -1,8 +1,8 @@
 # Claude Usage Widget
 
 A small Windows desktop widget that shows the Claude.ai usage limits of one or more accounts. For every
-account it shows the current 5-hour session limit and the weekly limit as a bar, the share that has been
-used, and when the limit resets.
+account it shows the current 5-hour session limit and the weekly limit (plus the weekly Claude Fable
+limit on Max plans) as a bar, the share that has been used, and when the limit resets.
 
 <p align="center">
   <img src="docs/widget.png" alt="The widget with four accounts, two of them collapsed" width="340" />
@@ -13,7 +13,7 @@ used, and when the limit resets.
 - Several Claude.ai accounts at the same time, each shown with its email address or a custom name.
 - Two bars per account: current session (5 hours) and weekly limit, with percentage used, percentage
   left, and the time until the limit resets. A session that has not been started yet is shown as
-  "Not started".
+  "Not started". A third bar for the weekly Claude Fable limit appears when claude.ai reports one.
 - The bar gradient runs from green through yellow to red across the full width, so the more of a limit
   is used, the further the bar reaches into the red. The three colors can be changed in the settings.
 - Accounts can be collapsed to a single line that still shows the session and weekly percentage.
@@ -94,6 +94,8 @@ as "12 of 45 messages", so the widget cannot show them either.
 - **Current session**: the rolling 5-hour window. It starts with the first message after the previous
   window has ended. "Not started" means no window is running right now.
 - **Weekly limit**: the usage across all models for the current week.
+- **Fable limit**: the weekly limit for Claude Fable on Max plans. It is only shown when claude.ai
+  reports it, so accounts without it show just two bars.
 
 The data comes from the same internal endpoints that the claude.ai website uses
 (`/api/organizations/{id}/usage`). They are not an official, documented API and may change without

@@ -68,6 +68,7 @@ describe('ClaudeApi', () => {
     expect(usage).toEqual({
       session: { utilization: 34, resetsAt: Date.UTC(2026, 6, 3, 0, 30) },
       weekly: { utilization: 12, resetsAt: null },
+      fable: null,
       fetchedAt: NOW,
     });
     expect(calls[0]).toEqual({

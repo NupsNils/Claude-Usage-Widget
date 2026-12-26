@@ -41,6 +41,8 @@ export interface UsageSnapshot {
   session: UsageLimit | null;
   /** The weekly limit. Null when the API did not report it. */
   weekly: UsageLimit | null;
+  /** The weekly Claude Fable limit (Max plans). Null when the API did not report it. */
+  fable: UsageLimit | null;
   /** When the snapshot was fetched (epoch milliseconds). */
   fetchedAt: number;
 }

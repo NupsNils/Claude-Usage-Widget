@@ -52,6 +52,7 @@ describe('parseUsage', () => {
     expect(parseUsage(json, FETCHED_AT)).toEqual({
       session: { utilization: 16, resetsAt: Date.UTC(2026, 6, 3, 0, 30, 0, 440) },
       weekly: { utilization: 10, resetsAt: Date.UTC(2026, 6, 8, 9, 0, 0, 440) },
+      fable: { utilization: 5, resetsAt: Date.UTC(2026, 6, 8, 9, 0, 0, 440) },
       fetchedAt: FETCHED_AT,
     });
   });
@@ -86,12 +87,26 @@ describe('parseUsage', () => {
     );
     expect(result.session).toEqual({ utilization: 22.5, resetsAt: Date.UTC(2026, 6, 3, 0, 30) });
     expect(result.weekly).toEqual({ utilization: 7, resetsAt: null });
+    expect(result.fable).toBeNull();
+  });
+
+  it('ignores weekly_scoped limits of other models', () => {
+    const limits = [{ kind: 'weekly_scoped', percent: 40, scope: { model: { id: 'claude-opus-4', display_name: 'Opus' } } }];
+    expect(parseUsage({ limits }, FETCHED_AT).fable).toBeNull();
+  });
+
+  it('matches the Fable scope by id or case-insensitively', () => {
+    const scoped = (model: unknown) => ({ limits: [{ kind: 'weekly_scoped', percent: 8, scope: { model } }] });
+    const expected = { utilization: 8, resetsAt: null };
+    expect(parseUsage(scoped({ id: 'claude-fable-5-1', display_name: null }), FETCHED_AT).fable).toEqual(expected);
+    expect(parseUsage(scoped({ id: null, display_name: 'FABLE' }), FETCHED_AT).fable).toEqual(expected);
   });
 
   it('returns null limits when nothing usable is reported (e.g. enterprise accounts)', () => {
     expect(parseUsage({ five_hour: null, seven_day: { resets_at: null }, limits: 'x' }, FETCHED_AT)).toEqual({
       session: null,
       weekly: null,
+      fable: null,
       fetchedAt: FETCHED_AT,
     });
   });

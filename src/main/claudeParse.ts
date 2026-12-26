@@ -64,21 +64,30 @@ function parseLimit(value: unknown): UsageLimit | null {
   };
 }
 
-function findLimit(limits: unknown, kind: string): unknown {
+function findLimit(limits: unknown, kind: string, matches: (entry: Record<string, unknown>) => boolean = () => true): unknown {
   if (!Array.isArray(limits)) return undefined;
-  return limits.find((entry) => isRecord(entry) && entry.kind === kind);
+  return limits.find((entry) => isRecord(entry) && entry.kind === kind && matches(entry));
+}
+
+/** True for a limit scoped to the Fable model (by `display_name` or `id`). */
+function isFableScope(entry: Record<string, unknown>): boolean {
+  const model = isRecord(entry.scope) && isRecord(entry.scope.model) ? entry.scope.model : {};
+  return [model.display_name, model.id].some((name) => typeof name === 'string' && /fable/i.test(name));
 }
 
 /**
  * Parses `GET /api/organizations/{uuid}/usage`. The session and weekly limits
  * are read from `five_hour` / `seven_day` (utilization in percent), falling
- * back to the newer `limits` array (`kind` "session" / "weekly_all").
+ * back to the newer `limits` array (`kind` "session" / "weekly_all"). The
+ * weekly Fable limit is the `limits` entry of kind "weekly_scoped" scoped to
+ * a Fable model; it is null when absent.
  */
 export function parseUsage(json: unknown, fetchedAt: number): UsageSnapshot {
   if (!isRecord(json)) throw new InvalidResponseError('Usage response is not an object.');
   return {
     session: parseLimit(json.five_hour) ?? parseLimit(findLimit(json.limits, 'session')),
     weekly: parseLimit(json.seven_day) ?? parseLimit(findLimit(json.limits, 'weekly_all')),
+    fable: parseLimit(findLimit(json.limits, 'weekly_scoped', isFableScope)),
     fetchedAt,
   };
 }
